@@ -19,3 +19,9 @@ The SQL migration in `supabase/migrations` defines the schema, RLS, and transact
 ## Product flow
 
 Explore open seats → request → organizer reviews → guest confirms a meal → restaurant sees confirmed covers. Demo controls let judges step through those states. Prices use integer paise in the database and are displayed in rupees. The UI renders times in Asia/Kolkata.
+
+## Location and Google sign-in
+
+The location picker accepts a typed area/city or browser coordinates. Nearby restaurant names and distances are loaded from OpenStreetMap through the public Photon API and cached. These places are **not** Open Seats partners and have no implied offer, price, or availability. The separate concept demo remains fictional. For a production rollout, use a contracted places provider or hosted geocoder with a service guarantee.
+
+Google sign-in uses Supabase `signInWithOAuth({ provider: 'google' })`. The Google provider is currently disabled in this Supabase project. To enable it, create a Google OAuth web client, add `https://gvjsbydjdbcdmrkyrkfb.supabase.co/auth/v1/callback` as an authorized redirect URI, enter the client ID and secret in Supabase Authentication → Providers → Google, and add your local/deployed app URL to Supabase redirect URLs. No Google client secret belongs in this repository.
