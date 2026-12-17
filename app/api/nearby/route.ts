@@ -13,6 +13,10 @@ export async function GET(request:NextRequest){
    const result=(await geo.json()) as {features:Feature[]};const match=result.features?.[0];if(!match)return NextResponse.json({error:'Location not found. Try an area and city together.'},{status:404});
    [lon,lat]=match.geometry.coordinates;const p=match.properties;label=[p.name,p.city||p.county,p.state].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ')||q;
   }
+  if(search.has('lat')&&search.has('lon')){
+   try{const placeParams=new URLSearchParams({lat:String(lat),lon:String(lon),radius:'10',limit:'5'});for(const layer of ['district','locality','city'])placeParams.append('layer',layer);const placeRes=await fetch(`${endpoint}/reverse?${placeParams}`,{headers,signal:AbortSignal.timeout(10000),next:{revalidate:3600}});if(placeRes.ok){const place=(await placeRes.json()) as {features:Feature[]};const p=place.features?.[0]?.properties;if(p)label=[p.name,p.city,p.state].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}}
+   catch{} if(!label||label.startsWith('Current location'))label='Your current area';
+  }
   const params=new URLSearchParams({lat:String(lat),lon:String(lon),radius:'5',limit:'40'});params.append('osm_tag','amenity:restaurant');params.append('osm_tag','amenity:cafe');params.append('osm_tag','amenity:fast_food');
   const res=await fetch(`${endpoint}/reverse?${params}`,{headers,signal:AbortSignal.timeout(15000),next:{revalidate:1800}});
   if(!res.ok)throw Error('Nearby restaurants are unavailable right now.');
