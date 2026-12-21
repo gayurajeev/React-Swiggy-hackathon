@@ -16,11 +16,11 @@ Add the Supabase project URL and publishable key to `.env.local`, then open [htt
 
 - Search a typed location or use browser location to see nearby restaurants from OpenStreetMap via Photon.
 - Choose **Host here** on a nearby restaurant to prefill a private table invitation.
-- Create a plan with a time, party size, estimated price, and meetup theme; copy or share the invitation link.
-- Sign in with Google, confirm age eligibility, request a seat, and let the host accept or decline it.
+- Create a plan with a time, party size, estimated price, and meetup theme; copy or share the invitation link. Plans stay private unless the host chooses to publish them in Explore.
+- Browse published group plans, sign in with Google, confirm age eligibility, request a seat, and let the host accept or decline it.
 - View hosted plans and guest requests in **My tables**. Status can be refreshed and also updates automatically.
 
-The open seat cards and the restaurant board illustrate how partner inventory could appear. Their people, prices, times, and availability are sample data; they do not accept live bookings. Nearby OpenStreetMap places are location based, but are not claimed as restaurant partners. Private table invitations organize guests only: they do not reserve a restaurant table or guarantee a menu price. The host should confirm those details with the venue.
+Published group plans are real Supabase records. The separate meal idea cards use sample prices, times, and seat counts; they invite you to host a group plan, not request a seat. The restaurant page describes partner onboarding and does not claim live partner inventory. Nearby OpenStreetMap places are location based, but are not claimed as restaurant partners. Private table invitations organize guests only: they do not reserve a restaurant table or guarantee a menu price. The host should confirm those details with the venue.
 
 ## Database and pilot setup
 
